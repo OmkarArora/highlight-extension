@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Extension Test Page</title>
+		<style>
+			body {
+				font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+					sans-serif;
+				line-height: 1.6;
+				max-width: 600px;
+				margin: 50px auto;
+				padding: 20px;
+				background: #f8f9fa;
+			}
+
+			.test-section {
+				background: white;
+				padding: 20px;
+				border-radius: 8px;
+				margin: 20px 0;
+				box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+			}
+
+			.highlight-text {
+				background: #fff3cd;
+				padding: 10px;
+				border-radius: 4px;
+				border-left: 4px solid #ffc107;
+				margin: 10px 0;
+			}
+		</style>
+	</head>
+	<body>
+		<h1>🧪 Extension Test Page</h1>
+
+		<div class="test-section">
+			<h2>Quick Test Instructions</h2>
+			<ol>
+				<li>Make sure the extension is loaded in Chrome</li>
+				<li>Select any text below</li>
+				<li>Look for the "Save Highlight?" popup</li>
+				<li>Click "Save" to test saving</li>
+				<li>Click the extension icon to view highlights</li>
+			</ol>
+		</div>
+
+		<div class="test-section">
+			<h2>Sample Text to Highlight</h2>
+
+			<div class="highlight-text">
+				<strong>Test 1:</strong> This is a simple test paragraph. Try selecting
+				this text to see if the extension popup appears correctly.
+			</div>
+
+			<div class="highlight-text">
+				<strong>Test 2:</strong> The Website Highlight Saver extension should
+				detect when you select text on any webpage and show a beautiful popup
+				asking if you want to save the highlight.
+			</div>
+
+			<div class="highlight-text">
+				<strong>Test 3:</strong> Once saved, highlights appear in the extension
+				popup when you click the extension icon in your Chrome toolbar. You can
+				expand, delete, or generate AI summaries.
+			</div>
+		</div>
+
+		<div class="test-section">
+			<h2>✅ What Should Work</h2>
+			<ul>
+				<li>Text selection detection</li>
+				<li>Save highlight popup appearance</li>
+				<li>Saving highlights to local storage</li>
+				<li>Viewing highlights in extension popup</li>
+				<li>Deleting highlights</li>
+				<li>AI summaries (if API key is set)</li>
+			</ul>
+		</div>
+	</body>
+</html>
