@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { HighlightWithSummary } from "../types";
 import { summarizeText } from "../utils/openai";
+import { ThemeToggle } from "../components/ThemeToggle";
 
 interface FullViewPageProps {
 	highlights: HighlightWithSummary[];
@@ -95,6 +96,7 @@ export const FullViewPage: React.FC<FullViewPageProps> = ({
 						</div>
 					</div>
 					<div className="header-right">
+						<ThemeToggle size="medium" />
 						<button className="export-btn" onClick={handleExportAll}>
 							📤 Export All
 						</button>

@@ -6,8 +6,10 @@ import {
 	updateHighlight,
 } from "../utils/storage";
 import { getApiKey, saveApiKey } from "../utils/openai";
+import { initializeTheme } from "../utils/theme";
 import { HighlightItem } from "./HighlightItem";
 import { Settings } from "./Settings";
+import { ThemeToggle } from "../components/ThemeToggle";
 
 export const Popup: React.FC = () => {
 	const [highlights, setHighlights] = useState<HighlightWithSummary[]>([]);
@@ -18,6 +20,7 @@ export const Popup: React.FC = () => {
 	useEffect(() => {
 		loadHighlights();
 		loadApiKey();
+		initializeTheme();
 	}, []);
 
 	const loadHighlights = async () => {
@@ -88,6 +91,7 @@ export const Popup: React.FC = () => {
 			<div className="popup-header">
 				<h1>Highlights</h1>
 				<div className="header-actions">
+					<ThemeToggle size="small" />
 					<button
 						className="full-view-btn"
 						onClick={handleOpenFullView}

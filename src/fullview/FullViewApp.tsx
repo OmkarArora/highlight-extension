@@ -6,6 +6,7 @@ import {
 	updateHighlight,
 } from "../utils/storage";
 import { getApiKey } from "../utils/openai";
+import { initializeTheme } from "../utils/theme";
 import { FullViewPage } from "./FullViewPage";
 
 export const FullViewApp: React.FC = () => {
@@ -16,6 +17,7 @@ export const FullViewApp: React.FC = () => {
 	useEffect(() => {
 		loadHighlights();
 		loadApiKey();
+		initializeTheme();
 	}, []);
 
 	const loadHighlights = async () => {

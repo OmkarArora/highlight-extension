@@ -1,5 +1,6 @@
 import { Highlight } from "../types";
 import { saveHighlight } from "../utils/storage";
+import { getTheme, applyTheme } from "../utils/theme";
 
 class HighlightManager {
 	private popup: HTMLDivElement | null = null;
@@ -9,6 +10,7 @@ class HighlightManager {
 
 	constructor() {
 		this.init();
+		this.initTheme();
 	}
 
 	private init(): void {
@@ -23,6 +25,15 @@ class HighlightManager {
 		document.addEventListener("keyup", this.handleTextSelection.bind(this));
 		document.addEventListener("scroll", this.hidePopup.bind(this));
 		document.addEventListener("click", this.handleClickOutside.bind(this));
+	}
+
+	private async initTheme(): Promise<void> {
+		try {
+			const theme = await getTheme();
+			applyTheme(theme);
+		} catch (error) {
+			console.error("Error initializing theme in content script:", error);
+		}
 	}
 
 	private handleTextSelection(event: Event): void {
