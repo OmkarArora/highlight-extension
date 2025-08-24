@@ -5,6 +5,7 @@ const CopyWebpackPlugin = require("copy-webpack-plugin");
 module.exports = {
 	entry: {
 		popup: "./src/popup/index.tsx",
+		fullview: "./src/fullview/index.tsx",
 		content: "./src/content/index.ts",
 		background: "./src/background/index.ts",
 	},
@@ -34,6 +35,11 @@ module.exports = {
 			template: "./src/popup/popup.html",
 			filename: "popup.html",
 			chunks: ["popup"],
+		}),
+		new HtmlWebpackPlugin({
+			template: "./src/fullview/fullview.html",
+			filename: "fullview.html",
+			chunks: ["fullview"],
 		}),
 		new CopyWebpackPlugin({
 			patterns: [

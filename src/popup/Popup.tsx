@@ -69,6 +69,10 @@ export const Popup: React.FC = () => {
 		}
 	};
 
+	const handleOpenFullView = () => {
+		chrome.tabs.create({ url: chrome.runtime.getURL("fullview.html") });
+	};
+
 	if (showSettings) {
 		return (
 			<Settings
@@ -83,13 +87,22 @@ export const Popup: React.FC = () => {
 		<div className="popup-container">
 			<div className="popup-header">
 				<h1>Highlights</h1>
-				<button
-					className="settings-btn"
-					onClick={() => setShowSettings(true)}
-					title="Settings"
-				>
-					⚙️
-				</button>
+				<div className="header-actions">
+					<button
+						className="full-view-btn"
+						onClick={handleOpenFullView}
+						title="Open Full View in New Tab"
+					>
+						🔍
+					</button>
+					<button
+						className="settings-btn"
+						onClick={() => setShowSettings(true)}
+						title="Settings"
+					>
+						⚙️
+					</button>
+				</div>
 			</div>
 
 			{loading ? (
