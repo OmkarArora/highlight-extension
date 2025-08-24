@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Website Exclusion Demo - Highlight Saver</title>
+		<style>
+			body {
+				font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+					sans-serif;
+				line-height: 1.6;
+				max-width: 800px;
+				margin: 0 auto;
+				padding: 40px 20px;
+				background: #f8f9fa;
+			}
+			.container {
+				background: white;
+				padding: 40px;
+				border-radius: 12px;
+				box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+			}
+			h1 {
+				color: #333;
+				text-align: center;
+				margin-bottom: 30px;
+			}
+			.demo-section {
+				margin-bottom: 40px;
+				padding: 20px;
+				background: #f8f9fa;
+				border-radius: 8px;
+				border-left: 4px solid #667eea;
+			}
+			.demo-section h2 {
+				color: #667eea;
+				margin-top: 0;
+			}
+			.highlight-text {
+				background: #fff3cd;
+				padding: 15px;
+				border-radius: 6px;
+				border: 1px solid #ffeaa7;
+				margin: 20px 0;
+			}
+			.instructions {
+				background: #d1ecf1;
+				padding: 15px;
+				border-radius: 6px;
+				border: 1px solid #bee5eb;
+				margin: 20px 0;
+			}
+			.warning {
+				background: #f8d7da;
+				padding: 15px;
+				border-radius: 6px;
+				border: 1px solid #f5c6cb;
+				margin: 20px 0;
+			}
+			.code {
+				background: #f8f9fa;
+				padding: 10px;
+				border-radius: 4px;
+				font-family: "Monaco", "Menlo", monospace;
+				font-size: 14px;
+				border: 1px solid #e9ecef;
+			}
+			.feature-list {
+				list-style: none;
+				padding: 0;
+			}
+			.feature-list li {
+				padding: 8px 0;
+				border-bottom: 1px solid #e9ecef;
+			}
+			.feature-list li:before {
+				content: "✅ ";
+				color: #28a745;
+			}
+			.feature-list li:last-child {
+				border-bottom: none;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="container">
+			<h1>🌐 Website Exclusion Feature Demo</h1>
+
+			<div class="demo-section">
+				<h2>What is Website Exclusion?</h2>
+				<p>
+					The Website Exclusion feature allows you to specify which websites
+					should be excluded from the highlight extension. When a website is
+					excluded, the "Save Highlight?" popup will not appear, even if you
+					select text on that page.
+				</p>
+			</div>
+
+			<div class="demo-section">
+				<h2>How to Use</h2>
+				<div class="instructions">
+					<ol>
+						<li>
+							<strong>Open the extension popup</strong> by clicking the
+							extension icon in your Chrome toolbar
+						</li>
+						<li>
+							<strong>Click the settings gear</strong> (⚙️) to open settings
+						</li>
+						<li>
+							<strong>Click "Manage Exclusions"</strong> to open the website
+							exclusions panel
+						</li>
+						<li>
+							<strong>Add websites</strong> you want to exclude by domain or
+							pattern
+						</li>
+						<li>
+							<strong>Test the exclusion</strong> by visiting an excluded
+							website and trying to select text
+						</li>
+					</ol>
+				</div>
+			</div>
+
+			<div class="demo-section">
+				<h2>Features</h2>
+				<ul class="feature-list">
+					<li>
+						<strong>Domain-based exclusion:</strong> Exclude specific domains
+						like "example.com"
+					</li>
+					<li>
+						<strong>Pattern-based exclusion:</strong> Use wildcards like
+						"*.example.com" to exclude subdomains
+					</li>
+					<li>
+						<strong>Optional descriptions:</strong> Add notes about why a
+						website is excluded
+					</li>
+					<li>
+						<strong>Enable/disable toggle:</strong> Turn the entire exclusion
+						system on or off
+					</li>
+					<li>
+						<strong>Easy management:</strong> Add, remove, and view all excluded
+						websites
+					</li>
+					<li>
+						<strong>Persistent storage:</strong> Exclusions are saved and
+						persist across browser sessions
+					</li>
+				</ul>
+			</div>
+
+			<div class="demo-section">
+				<h2>Example Exclusions</h2>
+				<div class="code">
+					example.com # Excludes only example.com *.example.com # Excludes all
+					subdomains of example.com google.com # Excludes Google search
+					*.google.com # Excludes all Google services facebook.com # Excludes
+					Facebook *.facebook.com # Excludes Facebook and Instagram
+				</div>
+			</div>
+
+			<div class="demo-section">
+				<h2>Test the Feature</h2>
+				<div class="highlight-text">
+					<strong>Try selecting this text:</strong> This is a test paragraph
+					that you can try to highlight. If the extension is working properly,
+					you should see a "Save Highlight?" popup appear.
+				</div>
+
+				<div class="warning">
+					<strong>Note:</strong> If you've added this demo page to your
+					exclusions, the popup won't appear. This demonstrates how the
+					exclusion feature works!
+				</div>
+			</div>
+
+			<div class="demo-section">
+				<h2>Use Cases</h2>
+				<ul>
+					<li>
+						<strong>Social Media:</strong> Exclude platforms where you don't
+						want to save highlights
+					</li>
+					<li>
+						<strong>Work/Corporate Sites:</strong> Exclude internal company
+						websites
+					</li>
+					<li>
+						<strong>Banking/Financial:</strong> Exclude sensitive financial
+						websites
+					</li>
+					<li>
+						<strong>Personal Sites:</strong> Exclude your own websites or blogs
+					</li>
+					<li>
+						<strong>Development Tools:</strong> Exclude code editors,
+						documentation sites, etc.
+					</li>
+				</ul>
+			</div>
+
+			<div class="demo-section">
+				<h2>Technical Details</h2>
+				<p>
+					The exclusion system works by checking the current page's domain
+					against your exclusion list before initializing the highlight
+					functionality. It supports both exact domain matching and wildcard
+					patterns using regular expressions.
+				</p>
+				<p>
+					<strong>Storage:</strong> Exclusions are stored locally in Chrome's
+					storage API, ensuring your privacy and that the data persists across
+					browser sessions.
+				</p>
+			</div>
+		</div>
+	</body>
+</html>

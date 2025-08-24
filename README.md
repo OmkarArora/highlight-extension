@@ -11,6 +11,9 @@ A beautiful, minimal Chrome extension that allows users to highlight text on any
 - **AI Summaries**: Optional OpenAI integration for intelligent text summaries
 - **Easy Management**: View, expand, and delete highlights with a clean interface
 - **Page Links**: Direct links back to the original pages where highlights were made
+- **Website Exclusions**: Exclude specific websites from the highlight extension
+- **Full Page View**: Open a dedicated page for better highlight management
+- **Theme Support**: Light and dark mode themes for better user experience
 
 ## Installation
 
@@ -55,6 +58,24 @@ A beautiful, minimal Chrome extension that allows users to highlight text on any
 - **Expand highlights** by clicking on them to see full text
 - **Delete highlights** using the trash icon
 - **Generate AI summaries** using the robot icon (requires OpenAI API key)
+- **Open full view** using the magnifying glass icon for better management
+
+### Website Exclusions
+
+The extension allows you to exclude specific websites from the highlight functionality:
+
+1. **Open settings** by clicking the gear icon in the extension popup
+2. **Click "Manage Exclusions"** to open the website exclusions panel
+3. **Add websites** by domain (e.g., "example.com") or pattern (e.g., "\*.example.com")
+4. **Optional descriptions** to note why a website is excluded
+5. **Enable/disable** the entire exclusion system
+
+**Exclusion Examples:**
+
+- `google.com` - Excludes only Google search
+- `*.google.com` - Excludes all Google services and subdomains
+- `facebook.com` - Excludes Facebook
+- `*.corp.com` - Excludes all corporate subdomains
 
 ### OpenAI Integration (Optional)
 
@@ -62,6 +83,14 @@ A beautiful, minimal Chrome extension that allows users to highlight text on any
 2. **Click the settings gear** in the extension popup
 3. **Enter your API key** and save
 4. **Use the robot icon** on any highlight to generate an AI summary
+
+### Themes
+
+The extension supports both light and dark themes:
+
+- **Theme toggle** is available in the popup header
+- **Automatic persistence** of your theme preference
+- **Consistent theming** across popup, content script, and full page view
 
 ## Development
 
@@ -72,6 +101,8 @@ src/
 ├── background/          # Service worker
 ├── content/            # Content script for webpage interaction
 ├── popup/              # Extension popup UI
+├── fullview/           # Full page view for highlights
+├── components/         # Reusable React components
 ├── types/              # TypeScript type definitions
 └── utils/              # Utility functions
 ```
@@ -94,9 +125,15 @@ The extension uses Webpack to bundle TypeScript and React components. The build 
 ### Customization
 
 - **Styling**: Modify `src/popup/popup.css` and `src/content/content.css`
-- **Functionality**: Edit the React components in `src/popup/`
+- **Functionality**: Edit the React components in `src/popup/` and `src/fullview/`
 - **Content Script**: Modify `src/content/index.ts` for webpage interaction
 - **Background**: Update `src/background/index.ts` for background tasks
+- **Themes**: Customize colors in `src/utils/theme.ts`
+
+## Demo
+
+- **Basic Demo**: Open `demo.html` to test the highlighting functionality
+- **Exclusions Demo**: Open `demo-exclusions.html` to learn about website exclusions
 
 ## Technical Details
 

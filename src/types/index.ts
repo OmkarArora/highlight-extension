@@ -25,3 +25,16 @@ export interface OpenAIResponse {
 		};
 	}>;
 }
+
+export interface ExcludedWebsite {
+	id: string;
+	domain: string;
+	pattern: string;
+	description?: string;
+	addedAt: number;
+}
+
+export interface WebsiteExclusionSettings {
+	excludedWebsites: ExcludedWebsite[];
+	isEnabled: boolean;
+}

@@ -1,17 +1,46 @@
 import { Highlight } from "../types";
-import { saveHighlight } from "../utils/storage";
+import { saveHighlight, isWebsiteExcluded } from "../utils/storage";
 
 class HighlightManager {
 	private popup: HTMLDivElement | null = null;
 	private selectedText = "";
 	private debounceTimer: number | null = null;
 	private isCancelled: boolean = false;
+	private isExcluded: boolean = false;
+	private isInitialized: boolean = false;
 
 	constructor() {
+		// Start initialization immediately
 		this.init();
 	}
 
-	private init(): void {
+	private async init(): Promise<void> {
+		try {
+			// Check if current website is excluded
+			await this.checkWebsiteExclusion();
+
+			// Only add event listeners if website is not excluded
+			if (!this.isExcluded) {
+				this.addEventListeners();
+			}
+
+			this.isInitialized = true;
+
+			// Log for debugging
+			console.log(
+				`Highlight Saver: Website ${
+					this.isExcluded ? "EXCLUDED" : "ENABLED"
+				} - ${window.location.hostname}`
+			);
+		} catch (error) {
+			console.error("Error initializing HighlightManager:", error);
+			// Fallback: add event listeners if initialization fails
+			this.addEventListeners();
+			this.isInitialized = true;
+		}
+	}
+
+	private addEventListeners(): void {
 		// Use mouseup for immediate text selection detection
 		document.addEventListener("mouseup", this.handleTextSelection.bind(this));
 		// Use selectionchange for more reliable text selection detection
@@ -23,6 +52,19 @@ class HighlightManager {
 		document.addEventListener("keyup", this.handleTextSelection.bind(this));
 		document.addEventListener("scroll", this.hidePopup.bind(this));
 		document.addEventListener("click", this.handleClickOutside.bind(this));
+	}
+
+	private async checkWebsiteExclusion(): Promise<void> {
+		try {
+			this.isExcluded = await isWebsiteExcluded(window.location.href);
+			console.log(
+				`Exclusion check result for ${window.location.hostname}:`,
+				this.isExcluded
+			);
+		} catch (error) {
+			console.error("Error checking website exclusion:", error);
+			this.isExcluded = false;
+		}
 	}
 
 	private handleTextSelection(event: Event): void {
@@ -54,6 +96,11 @@ class HighlightManager {
 	private checkAndShowPopup(): void {
 		// Don't show popup if user just cancelled
 		if (this.isCancelled) {
+			return;
+		}
+
+		// Double-check if website is excluded (safety check)
+		if (this.isExcluded) {
 			return;
 		}
 

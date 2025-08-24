@@ -8,11 +8,13 @@ import {
 import { getApiKey, saveApiKey } from "../utils/openai";
 import { HighlightItem } from "./HighlightItem";
 import { Settings } from "./Settings";
+import { WebsiteExclusions } from "../components/WebsiteExclusions";
 
 export const Popup: React.FC = () => {
 	const [highlights, setHighlights] = useState<HighlightWithSummary[]>([]);
 	const [loading, setLoading] = useState(true);
 	const [showSettings, setShowSettings] = useState(false);
+	const [showExclusions, setShowExclusions] = useState(false);
 	const [apiKey, setApiKey] = useState<string>("");
 
 	useEffect(() => {
@@ -73,12 +75,17 @@ export const Popup: React.FC = () => {
 		chrome.tabs.create({ url: chrome.runtime.getURL("fullview.html") });
 	};
 
+	if (showExclusions) {
+		return <WebsiteExclusions onBack={() => setShowExclusions(false)} />;
+	}
+
 	if (showSettings) {
 		return (
 			<Settings
 				apiKey={apiKey}
 				onSave={handleSaveApiKey}
 				onBack={() => setShowSettings(false)}
+				onShowExclusions={() => setShowExclusions(true)}
 			/>
 		);
 	}

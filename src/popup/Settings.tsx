@@ -4,12 +4,14 @@ interface SettingsProps {
 	apiKey: string;
 	onSave: (apiKey: string) => void;
 	onBack: () => void;
+	onShowExclusions: () => void;
 }
 
 export const Settings: React.FC<SettingsProps> = ({
 	apiKey,
 	onSave,
 	onBack,
+	onShowExclusions,
 }) => {
 	const [inputApiKey, setInputApiKey] = useState(apiKey);
 	const [showKey, setShowKey] = useState(false);
@@ -64,6 +66,17 @@ export const Settings: React.FC<SettingsProps> = ({
 							Get your API key here
 						</a>
 					</p>
+				</div>
+
+				<div className="setting-group">
+					<label className="setting-label">Website Exclusions</label>
+					<p className="setting-description">
+						Manage which websites should be excluded from the highlight
+						extension.
+					</p>
+					<button className="exclusions-btn" onClick={onShowExclusions}>
+						Manage Exclusions
+					</button>
 				</div>
 
 				<div className="settings-actions">

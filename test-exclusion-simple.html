@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Simple Exclusion Test</title>
+		<style>
+			body {
+				font-family: Arial, sans-serif;
+				padding: 20px;
+			}
+			.test-text {
+				background: yellow;
+				padding: 10px;
+				margin: 20px 0;
+			}
+			.status {
+				padding: 10px;
+				margin: 10px 0;
+				border-radius: 5px;
+			}
+			.enabled {
+				background: #d4edda;
+				border: 1px solid #c3e6cb;
+			}
+			.disabled {
+				background: #f8d7da;
+				border: 1px solid #f5c6cb;
+			}
+		</style>
+	</head>
+	<body>
+		<h1>🧪 Simple Exclusion Test</h1>
+
+		<div class="test-text">
+			<strong>Select this text to test:</strong> This is a simple test
+			paragraph. If the extension is working and this page is NOT excluded, you
+			should see a popup.
+		</div>
+
+		<div id="status" class="status">
+			<strong>Status:</strong> Checking exclusion status...
+		</div>
+
+		<div>
+			<h3>Debug Steps:</h3>
+			<ol>
+				<li>Make sure the extension is loaded in Chrome</li>
+				<li>Check the console for debug messages</li>
+				<li>Try selecting the yellow text above</li>
+				<li>Look for "Highlight Saver: Website EXCLUDED/ENABLED" in console</li>
+			</ol>
+		</div>
+
+		<script>
+			// Simple status check
+			setTimeout(() => {
+				const statusDiv = document.getElementById("status");
+				statusDiv.textContent =
+					"Status: Page loaded, check console for extension status";
+				statusDiv.className = "status enabled";
+			}, 1000);
+
+			console.log("=== Simple Exclusion Test Page ===");
+			console.log("URL:", window.location.href);
+			console.log("Hostname:", window.location.hostname);
+			console.log("Domain:", window.location.hostname.replace(/^www\./, ""));
+			console.log("===============================");
+		</script>
+	</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Test Exclusion - Highlight Saver</title>
+		<style>
+			body {
+				font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+					sans-serif;
+				line-height: 1.6;
+				max-width: 800px;
+				margin: 0 auto;
+				padding: 40px 20px;
+				background: #f8f9fa;
+			}
+			.container {
+				background: white;
+				padding: 40px;
+				border-radius: 12px;
+				box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+			}
+			h1 {
+				color: #333;
+				text-align: center;
+				margin-bottom: 30px;
+			}
+			.test-section {
+				margin-bottom: 30px;
+				padding: 20px;
+				background: #f8f9fa;
+				border-radius: 8px;
+				border-left: 4px solid #667eea;
+			}
+			.highlight-text {
+				background: #fff3cd;
+				padding: 15px;
+				border-radius: 6px;
+				border: 1px solid #ffeaa7;
+				margin: 20px 0;
+			}
+			.instructions {
+				background: #d1ecf1;
+				padding: 15px;
+				border-radius: 6px;
+				border: 1px solid #bee5eb;
+				margin: 20px 0;
+			}
+			.debug-info {
+				background: #f8d7da;
+				padding: 15px;
+				border-radius: 6px;
+				border: 1px solid #f5c6cb;
+				margin: 20px 0;
+				font-family: monospace;
+				font-size: 14px;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="container">
+			<h1>🧪 Test Website Exclusion</h1>
+
+			<div class="test-section">
+				<h2>Current Page Info</h2>
+				<div class="debug-info">
+					<strong>URL:</strong> <span id="current-url"></span><br />
+					<strong>Hostname:</strong> <span id="current-hostname"></span><br />
+					<strong>Domain:</strong> <span id="current-domain"></span>
+				</div>
+			</div>
+
+			<div class="test-section">
+				<h2>Test Text Selection</h2>
+				<div class="highlight-text">
+					<strong>Try selecting this text:</strong> This is a test paragraph
+					that you can try to highlight. If the extension is working properly
+					and this page is NOT excluded, you should see a "Save Highlight?"
+					popup appear.
+				</div>
+
+				<div class="instructions">
+					<strong>Instructions:</strong>
+					<ol>
+						<li>Make sure the extension is loaded in Chrome</li>
+						<li>Try selecting the text above</li>
+						<li>Check the browser console for debug logs</li>
+						<li>
+							If you see "EXCLUDED" in console, the popup shouldn't appear
+						</li>
+						<li>If you see "ENABLED" in console, the popup should appear</li>
+					</ol>
+				</div>
+			</div>
+
+			<div class="test-section">
+				<h2>Debug Console</h2>
+				<div class="debug-info">
+					<strong>Open Chrome DevTools (F12) and check the Console tab</strong
+					><br />
+					You should see logs like:<br />
+					• "Exclusion settings: {...}"<br />
+					• "Checking domain: ..."<br />
+					• "Highlight Saver: Website EXCLUDED/ENABLED - ..."<br />
+					• "Final exclusion result for ...: true/false"
+				</div>
+			</div>
+
+			<div class="test-section">
+				<h2>Expected Behavior</h2>
+				<ul>
+					<li>
+						<strong>If excluded:</strong> No popup appears, console shows
+						"EXCLUDED"
+					</li>
+					<li>
+						<strong>If not excluded:</strong> Popup appears, console shows
+						"ENABLED"
+					</li>
+					<li>
+						<strong>If error:</strong> Console shows error messages, fallback to
+						enabled
+					</li>
+				</ul>
+			</div>
+		</div>
+
+		<script>
+			// Display current page info
+			document.getElementById("current-url").textContent = window.location.href;
+			document.getElementById("current-hostname").textContent =
+				window.location.hostname;
+			document.getElementById("current-domain").textContent =
+				window.location.hostname.replace(/^www\./, "");
+
+			// Log page info to console
+			console.log("=== Test Page Loaded ===");
+			console.log("URL:", window.location.href);
+			console.log("Hostname:", window.location.hostname);
+			console.log("Domain:", window.location.hostname.replace(/^www\./, ""));
+			console.log("========================");
+		</script>
+	</body>
+</html>
